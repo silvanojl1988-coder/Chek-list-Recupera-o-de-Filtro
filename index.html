@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist – Recuperação de Filtro</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 15px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+ol {
+    padding-left: 0;
+}
+
+li {
+    background: #ffffff;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 6px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+li.checked {
+    text-decoration: line-through;
+    color: #666;
+    background: #e0e0e0;
+}
+
+input[type="checkbox"] {
+    margin-top: 5px;
+    transform: scale(1.3);
+    flex-shrink: 0;
+}
+
+.texto {
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    width: 100%;
+}
+
+.valvula {
+    color: red;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Checklist – Recuperação de Filtro</h1>
+
+<ol id="checklist">
+
+<li><input type="checkbox"><span class="texto">Posicionar a caçamba de terra abaixo do filtro que será recuperado.</span></li>
+<li><input type="checkbox"><span class="texto">Fechar a válvula <span class="valvula">1</span> da bomba P-605 e a válvula <span class="valvula">5</span> do secador.</span></li>
+<li><input type="checkbox"><span class="texto">Abrir a válvula de vapor <span class="valvula">VP-602</span>.</span></li>
+<li><input type="checkbox"><span class="texto">Abrir a válvula <span class="valvula">11</span> para o tanque do pré-capa.</span></li>
+<li><input type="checkbox"><span class="texto">Aguardar o óleo borbulhar observando o visor de saída.</span></li>
+<li><input type="checkbox"><span class="texto">Abrir a válvula <span class="valvula">2</span> do clarificador e fechar a válvula <span class="valvula">11</span> do pré-capa.</span></li>
+<li><input type="checkbox"><span class="texto">Aguardar o óleo borbulhar observando o visor de entrada.</span></li>
+<li><input type="checkbox"><span class="texto">Abrir a válvula <span class="valvula">9</span> do ciclone e fechar a válvula <span class="valvula">2</span> do clarificador.</span></li>
+<li><input type="checkbox"><span class="texto">Aguardar de 15 a 20 minutos para a torta de terra secar.</span></li>
+<li><input type="checkbox"><span class="texto">Fechar a válvula de vapor <span class="valvula">VP-602</span> e abrir a válvula de alívio.</span></li>
+<li><input type="checkbox"><span class="texto">No andar inferior do filtro, abrir a válvula de ar <span class="valvula">F-602</span>.</span></li>
+<li><input type="checkbox"><span class="texto">No supervisório, abrir a válvula borboleta e confirmar no campo.</span></li>
+<li><input type="checkbox"><span class="texto">Acionar o vibrador pneumático do filtro <span class="valvula">F-602</span>.</span></li>
+<li><input type="checkbox"><span class="texto">Acompanhar a queda da terra na caçamba e avisar via rádio.</span></li>
+<li><input type="checkbox"><span class="texto">Solicitar o fechamento da válvula borboleta pelo operador da sala de controle.</span></li>
+<li><input type="checkbox"><span class="texto">Fechar a válvula de ar comprimido <span class="valvula">VF-602</span> para maior segurança.</span></li>
+<li><input type="checkbox"><span class="texto">Fechar a válvula <span class="valvula">9</span> do ciclone.</span></li>
+<li><input type="checkbox"><span class="texto">Abrir a válvula <span class="valvula">3</span> do óleo do pré-capa TQ-611.</span></li>
+<li><input type="checkbox"><span class="texto">No supervisório, ligar a bomba P-612 para iniciar o enchimento do filtro.</span></li>
+<li><input type="checkbox"><span class="texto">Acompanhar o enchimento do filtro pelo visor e fechar a válvula de alívio quando estiver cheio.</span></li>
+<li><input type="checkbox"><span class="texto">Abrir a válvula <span class="valvula">11</span> para recirculação do óleo.</span></li>
+<li><input type="checkbox"><span class="texto">Recircular o óleo com perlita por aproximadamente 10 minutos.</span></li>
+<li><input type="checkbox"><span class="texto">No supervisório, reduzir a bomba P-605 para 65%.</span></li>
+<li><input type="checkbox"><span class="texto">Abrir a válvula <span class="valvula">1</span>, fechar a válvula <span class="valvula">3</span>, abrir a válvula <span class="valvula">10</span> da produção e fechar a válvula <span class="valvula">11</span>.</span></li>
+
+</ol>
+
+<script>
+const checkboxes = document.querySelectorAll("input[type='checkbox']");
+
+checkboxes.forEach((cb, i) => {
+    if (i !== 0) cb.disabled = true;
+});
+
+checkboxes.forEach((checkbox, index) => {
+    checkbox.addEventListener("click", (e) => {
+
+        if (index > 0 && !checkboxes[index - 1].checked) {
+            e.preventDefault();
+            alert("⚠️ Conclua a etapa anterior antes de prosseguir.");
+            return;
+        }
+
+        if (!checkbox.checked) {
+            for (let i = index; i < checkboxes.length; i++) {
+                checkboxes[i].checked = false;
+                checkboxes[i].disabled = true;
+                checkboxes[i].parentElement.classList.remove("checked");
+            }
+            checkbox.disabled = false;
+            return;
+        }
+
+        checkbox.parentElement.classList.add("checked");
+
+        if (checkboxes[index + 1]) {
+            checkboxes[index + 1].disabled = false;
+        }
+    });
+});
+</script>
+
+</body>
+</html>
